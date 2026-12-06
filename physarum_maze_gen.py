@@ -49,6 +49,25 @@ d=(ex-300)**2+(ey-830)**2; ri=np.argmin(d)
 for i,(x,y) in enumerate(zip(ex,ey)):
     X,Y=tp(x,y); r=int((7 if i==ri else 0)*R)
     if r: cv2.circle(g,(X,Y),r,1,-1)
+# fill tiny wall specks (raster artifacts inside junctions)
+n,lab,st,_c=cv2.connectedComponentsWithStats((1-g).astype(np.uint8),connectivity=4)
+for k in range(1,n):
+    if st[k,4]<20*R*R and lab[0,0]!=k: g[lab==k]=1
+# break every loop: cut each enclosed island to the outside at the narrowest channel crossing
+for _ in range(50):
+    n,lab=cv2.connectedComponents((1-g).astype(np.uint8),connectivity=4)
+    bg=lab[0,0]; holes=[k for k in range(n) if k!=bg and k!=0 or (k==0 and lab[0,0]!=0 and k!=bg)]
+    holes=[k for k in range(n) if k!=bg and (lab==k).any() and g[lab==k].max()==0]
+    if not holes: break
+    k=holes[0]; hole=(lab==k)
+    other=((g==0)&~hole).astype(np.uint8)
+    d,L=cv2.distanceTransformWithLabels(1-other,cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)
+    zy,zx=np.nonzero(other); lut=np.zeros(L.max()+1,int); lut[L[zy,zx]]=np.arange(len(zy))
+    edge=hole&(cv2.dilate(g,np.ones((3,3),np.uint8))>0)
+    ey2,ex2=np.nonzero(edge); j=np.argmin(d[ey2,ex2])
+    p=(ex2[j],ey2[j]); q=lut[L[p[1],p[0]]]; q=(zx[q],zy[q])
+    cv2.line(g,p,q,0,int(1.6*R)+2)
+print('loops cut:',_)
 cv2.imwrite('preview.png',(1-g)*255)
 cs,h=cv2.findContours(g,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_SIMPLE)
 polys=[]
