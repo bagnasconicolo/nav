@@ -61,6 +61,9 @@ chan=unary_union(polys).simplify(0.05)
 chan=shapely.affinity.scale(chan,1,-1,origin=(S/2,S/2))
 T=1.6
 foot=chan.buffer(T,join_style=1)
+from shapely.geometry import MultiPolygon
+fg=foot.geoms if hasattr(foot,'geoms') else [foot]
+foot=unary_union([Polygon(p.exterior) for p in fg])  # floor fully closed, islands solid
 walls=foot.difference(chan)
 geoms=walls.geoms if hasattr(walls,'geoms') else [walls]
 parts=[trimesh.creation.extrude_polygon(foot,1.0)]
