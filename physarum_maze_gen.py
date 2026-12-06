@@ -9,7 +9,7 @@ n,lab,st,_=cv2.connectedComponentsWithStats(m)
 k=1+np.argmax(st[1:,4]); tree=(lab==k).astype(np.uint8)
 ys,xs=np.nonzero(tree); x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max()
 S=150.0; R=10  # px per mm
-W=2.0; CH=6.5; margin=W+CH/2+1
+W=2.0; CH=5.0; margin=W+CH/2+1+7.0
 avail=S-2*margin; sc=avail/max(x1-x0,y1-y0)
 N=int(S*R); g=np.zeros((N,N),np.uint8)
 tree=cv2.GaussianBlur(tree*255,(9,9),0)>100
@@ -26,6 +26,19 @@ ox=margin+(avail-(x1-x0)*sc)/2; oy=margin+(avail-(y1-y0)*sc)/2
 def tp(x,y): return int((ox+(x-x0)*sc)*R), int((oy+(y-y0)*sc)*R)
 for x,y in zip(sx,sy):
     X,Y=tp(x,y); g[Y,X]=1
+EXT=7.0; T=1.6
+dt=cv2.distanceTransform((1-g).astype(np.uint8),cv2.DIST_L2,5)
+nb0=cv2.filter2D(sk.astype(np.uint8),-1,np.ones((3,3)))
+for x,y in zip(*np.nonzero((sk&(nb0==2)).T)):
+    if (x-300)**2+(y-830)**2<80**2: continue
+    near=(sx-x)**2+(sy-y)**2<14**2
+    v=np.array([x-sx[near].mean(),y-sy[near].mean()]); v/=np.linalg.norm(v)+1e-9
+    X,Y=tp(x,y); L=0.0
+    while L<EXT:
+        px,py=int(X+v[0]*(L+0.5)*R),int(Y+v[1]*(L+0.5)*R)
+        if not(0<=px<N and 0<=py<N) or dt[py,px]<(CH+2*T+0.8)*R and L+0.5>CH: break
+        L+=0.5
+    cv2.line(g,(X,Y),(int(X+v[0]*L*R),int(Y+v[1]*L*R)),1,3)
 g=cv2.dilate(g,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))
 g=cv2.dilate(g,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(CH*R),int(CH*R))))
 # endpoints -> chambers
