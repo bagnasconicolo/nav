@@ -9,7 +9,7 @@ n,lab,st,_=cv2.connectedComponentsWithStats(m)
 k=1+np.argmax(st[1:,4]); tree=(lab==k).astype(np.uint8)
 ys,xs=np.nonzero(tree); x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max()
 S=150.0; R=10  # px per mm
-W=5.0; CH=6.5; margin=W+CH/2+1
+W=2.0; CH=6.5; margin=W+CH/2+1
 avail=S-2*margin; sc=avail/max(x1-x0,y1-y0)
 N=int(S*R); g=np.zeros((N,N),np.uint8)
 tree=cv2.GaussianBlur(tree*255,(9,9),0)>100
@@ -46,9 +46,11 @@ for i,c in enumerate(cs):
 chan=unary_union(polys).simplify(0.05)
 # flip y for 3D
 chan=shapely.affinity.scale(chan,1,-1,origin=(S/2,S/2))
-walls=box(0,0,S,S).difference(chan)
+T=1.6
+foot=chan.buffer(T,join_style=1)
+walls=foot.difference(chan)
 geoms=walls.geoms if hasattr(walls,'geoms') else [walls]
-parts=[trimesh.creation.box(extents=(S,S,1.0)).apply_translation((S/2,S/2,0.5))]
+parts=[trimesh.creation.extrude_polygon(foot,1.0)]
 for p in geoms:
     w=trimesh.creation.extrude_polygon(p,15.5); w.apply_translation((0,0,0.5)); parts.append(w)
 mesh=trimesh.util.concatenate(parts)
