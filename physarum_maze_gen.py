@@ -1,0 +1,56 @@
+import cv2, numpy as np, trimesh, shapely
+from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
+from skimage.morphology import skeletonize
+img=cv2.imread('/tmp/claude-0/-home-user-nav/0418dc79-a084-5a70-8779-715cc2161c2c/images/1.png',0)
+m=(img>128).astype(np.uint8)
+m[:, :]*=1; m[:280,:]=0; m[910:,:]=0
+n,lab,st,_=cv2.connectedComponentsWithStats(m)
+k=1+np.argmax(st[1:,4]); tree=(lab==k).astype(np.uint8)
+ys,xs=np.nonzero(tree); x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max()
+S=150.0; R=10  # px per mm
+W=5.0; CH=6.5; margin=W+CH/2+1
+avail=S-2*margin; sc=avail/max(x1-x0,y1-y0)
+N=int(S*R); g=np.zeros((N,N),np.uint8)
+tree=cv2.GaussianBlur(tree*255,(9,9),0)>100
+sk=skeletonize(tree).astype(np.uint8)
+for it in range(25):
+    nb=cv2.filter2D(sk,-1,np.ones((3,3)),borderType=cv2.BORDER_CONSTANT)
+    sk[(sk==1)&(nb==2)]=0
+for it in range(25):
+    nb=cv2.filter2D(sk,-1,np.ones((3,3)),borderType=cv2.BORDER_CONSTANT)
+    sk2=cv2.dilate(sk,np.ones((3,3),np.uint8))&tree.astype(np.uint8)
+    sk=np.where(sk2&(cv2.dilate(sk&(nb==2),np.ones((3,3),np.uint8))),1,sk).astype(np.uint8)
+sk=skeletonize(sk>0); sy,sx=np.nonzero(sk)
+ox=margin+(avail-(x1-x0)*sc)/2; oy=margin+(avail-(y1-y0)*sc)/2
+def tp(x,y): return int((ox+(x-x0)*sc)*R), int((oy+(y-y0)*sc)*R)
+for x,y in zip(sx,sy):
+    X,Y=tp(x,y); g[Y,X]=1
+g=cv2.dilate(g,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))
+g=cv2.dilate(g,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(CH*R),int(CH*R))))
+# endpoints -> chambers
+nb=cv2.filter2D(sk.astype(np.uint8),-1,np.ones((3,3)))
+ey,ex=np.nonzero(sk&(nb==2))
+# root = endpoint nearest circle "1" (~300,830)
+d=(ex-300)**2+(ey-830)**2; ri=np.argmin(d)
+for i,(x,y) in enumerate(zip(ex,ey)):
+    X,Y=tp(x,y); r=int((7 if i==ri else 0)*R)
+    if r: cv2.circle(g,(X,Y),r,1,-1)
+cv2.imwrite('preview.png',(1-g)*255)
+cs,h=cv2.findContours(g,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_SIMPLE)
+polys=[]
+for i,c in enumerate(cs):
+    if h[0][i][3]==-1 and len(c)>=3:
+        holes=[cs[j][:,0,:] for j in range(len(cs)) if h[0][j][3]==i and len(cs[j])>=3]
+        polys.append(Polygon(c[:,0,:]/R,[hh/R for hh in holes]).buffer(0))
+chan=unary_union(polys).simplify(0.05)
+# flip y for 3D
+chan=shapely.affinity.scale(chan,1,-1,origin=(S/2,S/2))
+walls=box(0,0,S,S).difference(chan)
+geoms=walls.geoms if hasattr(walls,'geoms') else [walls]
+parts=[trimesh.creation.box(extents=(S,S,1.0)).apply_translation((S/2,S/2,0.5))]
+for p in geoms:
+    w=trimesh.creation.extrude_polygon(p,15.5); w.apply_translation((0,0,0.5)); parts.append(w)
+mesh=trimesh.util.concatenate(parts)
+mesh.export('/home/user/nav/physarum_darwin_maze.stl')
+print(len(geoms),mesh.bounds, 'chan min width ok', ri, len(ex))
