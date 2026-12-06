@@ -26,7 +26,7 @@ ox=margin+(avail-(x1-x0)*sc)/2; oy=margin+(avail-(y1-y0)*sc)/2
 def tp(x,y): return int((ox+(x-x0)*sc)*R), int((oy+(y-y0)*sc)*R)
 for x,y in zip(sx,sy):
     X,Y=tp(x,y); g[Y,X]=1
-EXT=7.0; T=1.6
+EXT=7.0; T=1.2
 dt=cv2.distanceTransform((1-g).astype(np.uint8),cv2.DIST_L2,5)
 nb0=cv2.filter2D(sk.astype(np.uint8),-1,np.ones((3,3)))
 for x,y in zip(*np.nonzero((sk&(nb0==2)).T)):
@@ -66,7 +66,7 @@ for _ in range(50):
     edge=hole&(cv2.dilate(g,np.ones((3,3),np.uint8))>0)
     ey2,ex2=np.nonzero(edge); j=np.argmin(d[ey2,ex2])
     p=(ex2[j],ey2[j]); q=lut[L[p[1],p[0]]]; q=(zx[q],zy[q])
-    cv2.line(g,p,q,0,int(1.6*R)+2)
+    cv2.line(g,p,q,0,int(1.2*R)+2)
 print('loops cut:',_)
 cv2.imwrite('preview.png',(1-g)*255)
 cs,h=cv2.findContours(g,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_SIMPLE)
@@ -78,16 +78,16 @@ for i,c in enumerate(cs):
 chan=unary_union(polys).simplify(0.05)
 # flip y for 3D
 chan=shapely.affinity.scale(chan,1,-1,origin=(S/2,S/2))
-T=1.6
+T=1.2
 foot=chan.buffer(T,join_style=1)
 from shapely.geometry import MultiPolygon
 fg=foot.geoms if hasattr(foot,'geoms') else [foot]
-foot=unary_union([Polygon(p.exterior) for p in fg])  # floor fully closed, islands solid
-walls=foot.difference(chan)
+foot=unary_union([Polygon(p.exterior,[h for h in p.interiors if Polygon(h).area>4]) for p in fg])  # keep empty pockets open (outside the maze)
+walls=foot.difference(chan).buffer(0.06,join_style=2).simplify(0.02)
 geoms=walls.geoms if hasattr(walls,'geoms') else [walls]
 parts=[trimesh.creation.extrude_polygon(foot,1.0)]
 for p in geoms:
     w=trimesh.creation.extrude_polygon(p,15.5); w.apply_translation((0,0,0.5)); parts.append(w)
-mesh=trimesh.util.concatenate(parts)
+mesh=trimesh.util.concatenate(parts); mesh.merge_vertices()
 mesh.export('/home/user/nav/physarum_darwin_maze.stl')
 print(len(geoms),mesh.bounds, 'chan min width ok', ri, len(ex))
