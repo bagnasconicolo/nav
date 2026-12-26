@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giomaticando</title>
+<meta name="description" content="Le videolezioni di matematica e fisica di Francesca Alloatti, ordinate per argomento.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--giallo:#ffcf33;--ink:#1c2270;--rosso:#d92b2b;--blu:#2456e0;--riga:#dfe3f7;--soft:#575c93}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Gabarito,"Trebuchet MS",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px);font-weight:800}h2{font-size:clamp(30px,4vw,42px);font-weight:800}
+p{margin:0;max-width:62ch}a{color:inherit}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.top{background:var(--giallo);padding-top:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:14px 0 clamp(20px,3vw,36px)}
+nav b{font:800 22px Gabarito,sans-serif;margin-right:auto}nav a{padding:10px 0}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{margin:18px 0 26px;font-size:19px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+.btn.alt{background:none;color:var(--ink)}.row{display:flex;flex-wrap:wrap;gap:10px}
+.foglio{background:#fff;border-radius:6px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+#g{display:block;width:100%;height:clamp(300px,38vw,440px);touch-action:pan-y;cursor:ew-resize}
+.sotto{padding:14px 18px 18px;border-top:2px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.chips [aria-pressed=true]{background:var(--ink);color:#fff}
+#dice{margin:12px 0 6px;min-height:3.1em}
+#vai{font-weight:700;display:inline-block;padding:8px 0}
+.nuovi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.v{border:0;background:none;padding:0;text-align:left;font-weight:700;line-height:1.35}
+.v span{display:block;aspect-ratio:16/9;border-radius:6px;background:var(--ink) center/cover;margin-bottom:10px;border:2px solid var(--ink)}
+.v small,.s{font-weight:400;color:var(--soft);font-size:15px}
+.v:hover,.lez button:hover{text-decoration:underline}
+#lezioni{background:#fff linear-gradient(var(--riga) 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(var(--riga) 1px,transparent 1px),linear-gradient(90deg,var(--riga) 1px,transparent 1px)}
+.cerca{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+label{font-weight:700;display:block;flex:0 1 420px}
+input[type=search]{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-size:17px}
+.gruppo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:12px 32px;margin-top:40px}
+.gruppo h3{font-size:25px;padding-top:15px}
+.arg{background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+details+details{border-top:2px solid var(--ink)}
+summary{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary:hover,details[open] summary{background:var(--giallo)}
+summary .s{flex:none;color:var(--ink)}
+.lez{list-style:none;margin:0;padding:6px 18px 12px}
+.lez li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--riga)}.lez li:first-child{border:0}
+.lez button{flex:1;display:flex;justify-content:space-between;gap:16px;min-height:48px;align-items:center;border:0;background:none;padding:8px 0;text-align:left}
+.lez input{width:22px;height:22px;accent-color:var(--blu);flex:none}
+.lez .s{flex:none}
+.chi{background:var(--ink);color:#fff}
+.chi .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:center}
+.chi p{margin-top:16px}.chi .btn{background:var(--giallo);color:var(--ink);border-color:var(--giallo);margin-top:24px}
+dl{margin:0;display:grid;gap:18px}dt{font:800 52px/1 Gabarito,sans-serif;color:var(--giallo)}dd{margin:4px 0 0}
+footer{background:var(--ink);color:#fff;padding:20px max(5vw,16px);border-top:1px solid #5a60a8;font-size:15px}
+dialog{width:min(960px,calc(100vw - 24px));padding:0;border:0;border-radius:10px;color:var(--ink);background:#fff}
+dialog::backdrop{background:#0d1040cc}
+dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.pl{padding:18px}.pl h3{font-size:24px;margin-bottom:14px}
+@media(max-width:860px){.hero,.gruppo,.chi .in{grid-template-columns:minmax(0,1fr)}.gruppo h3{padding:0}}
+@media(max-width:600px){nav{column-gap:16px}nav b{flex-basis:100%}.nuovi{grid-template-columns:minmax(0,1fr)}.foglio{box-shadow:5px 5px 0 var(--ink)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="band top"><div class="in">
+<nav aria-label="Principale"><b>Giomaticando</b><a href="#nuovi">Ultimi video</a><a href="#lezioni">Lezioni</a><a href="#chi">Francesca</a></nav>
+<div class="hero"><div>
+<h1>Matematica e fisica spiegate da Francesca Alloatti</h1>
+<p>Le videolezioni del canale YouTube, in ordine per argomento: dalle frazioni alle derivate.</p>
+<div class="row"><a class="btn" href="#lezioni">Trova una lezione</a><a class="btn alt" href="https://www.youtube.com/@FrancescaAlloatti">Vai al canale</a></div>
+</div>
+<div class="foglio"><svg id="g" role="slider" tabindex="0" aria-label="Punto sul grafico: usa le frecce per spostarlo" aria-valuemin="-6" aria-valuemax="6"></svg>
+<div class="sotto"><div class="chips" id="chips"></div><p id="dice"></p><a id="vai" href="#lezioni"></a></div></div>
+</div></div></header>
+<main>
+<section class="band" id="nuovi"><div class="in"><h2>Ultimi video</h2><div class="nuovi" id="nv"></div></div></section>
+<section class="band" id="lezioni"><div class="in">
+<div class="cerca"><div><h2>Tutte le lezioni</h2><p id="conta" aria-live="polite" style="margin-top:10px"></p></div>
+<label for="q">Cerca un argomento<input type="search" id="q" placeholder="parabola, limiti, mediana…" autocomplete="off"></label></div>
+<div id="lista"></div></div></section>
+<section class="band chi" id="chi"><div class="in"><div><h2>La lezione a casa, gli esercizi in classe</h2>
+<p>Francesca Alloatti insegna matematica con la Flipped Class: la spiegazione si guarda in video, con calma e quante volte serve, e il tempo in classe resta per lavorare insieme.</p>
+<p>I video nascono per i suoi studenti, ma sono aperti a chiunque.</p>
+<a class="btn" href="https://www.youtube.com/@FrancescaAlloatti?sub_confirmation=1">Iscriviti al canale</a></div>
+<dl><div><dt>17,6 mila</dt><dd>iscritti al canale</dd></div><div><dt>140</dt><dd>video pubblicati</dd></div><div><dt>2010</dt><dd>l’anno in cui è nato il canale</dd></div></dl>
+</div></section></main>
+<footer>Dati del canale YouTube al 26 dicembre 2026.</footer>
+<dialog id="d" aria-labelledby="dt"><div id="fr"></div><div class="pl"><h3 id="dt"></h3><div class="row"><button class="btn" id="succ">Lezione successiva</button><a class="btn alt" id="yt" target="_blank" rel="noopener">Apri su YouTube</a><button class="btn alt" id="ch">Chiudi</button></div></div></dialog>
+<script>{
+const G=[{"g":"Le basi","t":[{"k":"aritmetica","n":"Aritmetica e frazioni","v":[["iKiMD_rQjIc","Scomposizione di un numero in fattori primi","15:17"],["5eo5al0J-T4","MCD e mcm","17:40"],["FoB0aE56qVg","Operazioni con le frazioni","18:18"],["Iwbvm8wfxms","Notazione scientifica e ordine di grandezza","17:36"],["1B2f66f_qSc","Le percentuali","14:18"]]},{"k":"polinomi","n":"Monomi e polinomi","v":[["_nDEgC9yMwQ","I monomi","7:37"],["0jU3gfQv0O0","Operazioni con i monomi - parte prima","5:20"],["ztSfsZJN2qE","Operazioni con i monomi - seconda parte","9:04"],["dIwAdTwsyLw","Polinomi","19:11"],["MCRwprGOTlc","Operazioni con i polinomi - Parte prima","9:43"],["6KpEK1D6vPk","Operazioni con i polinomi","13:11"],["eCEHL7wefQQ","Prodotto di polinomi","8:28"]]},{"k":"notevoli","n":"Prodotti notevoli","v":[["70u-AK3eVK4","Prodotti notevoli - somma per differenza","6:29"],["8tpZsf3G2fA","Prodotti notevoli: Quadrato del binomio","10:37"],["G9_UXIB4ANo","Prodotti notevoli - Quadrato del trinomio","16:29"],["dM659mTcH08","Il cubo di un binomio","9:49"]]},{"k":"scomposizioni","n":"Scomposizioni e frazioni algebriche","v":[["ZIRfNWEv_w4","Trova due numeri che...","5:53"],["1cYliwsMXWs","Il raccoglimento totale","16:08"],["4jP4lNv352c","Le frazioni algebriche: il campo di esistenza","10:43"],["Xbd5R7hz_Ps","Frazioni algebriche - la semplificazione","17:09"]]}]},{"g":"Equazioni e disequazioni","t":[{"k":"eq1","n":"Equazioni di primo grado","v":[["IUlB8Wmqyqw","Equazioni di primo grado - primo principio","9:58"],["aFpbVrLk_bM","Equazioni di primo grado - Principi di equivalenza","14:05"],["wtDTR_rwCXM","Equazioni di primo grado indeterminate e impossibili","10:02"],["1xcYS53IBh0","Aguzza ingegno","2:41"],["fqrjy_vGbfE","Dalla retta nel piano alle equazioni e disequazioni di primo grado","11:49"]]},{"k":"sistemi","n":"Sistemi di primo grado","v":[["0YtD6JiziJQ","Sistemi indeterminati e impossibili","16:39"],["-v9eyAeUNxQ","Sistemi lineari - Metodo grafico","3:45"],["t-5RyxwLLcY","Sistemi lineari - Metodo di sostituzione","11:25"],["NB1yPONwkmM","Sistemi lineari - Metodo di riduzione","9:18"],["-ke-QiaA6gQ","Sistemi lineari - metodo di Cramer","10:29"]]},{"k":"eq2","n":"Equazioni di secondo grado","v":[["4Y8SRPNh-oE","Equazioni di II grado: introduzione","4:39"],["vwKD7smImww","Equazioni di II grado monomie","4:18"],["MhknlDungvM","Equazioni di II grado pure","11:31"],["gFiOhq97Avs","Equazioni di II grado spurie","11:11"],["pQPRHto5kwY","Equazioni di II Grado","16:59"],["LWcpBLB7780","Risoluzione grafica di equazioni e disequazioni di II grado","17:48"]]},{"k":"diseq","n":"Disequazioni","v":[["mNmtmG-_ZG8","Disequazioni di secondo grado-parte 1","13:39"],["OBP5iSD-FPQ","Disequazioni di secondo grado-parte 2","11:10"],["w3uDZr1BCD4","Disequazioni di secondo grado-parte 3","6:04"],["KIkyxCkMhPg","Le disequazioni fratte","15:18"],["peG6enSVVEY","Disequazioni fratte - parte seconda","8:44"],["-SuMjuZl7j8","Disequazioni fratte - terza parte","14:05"],["oSPY5KxjeRI","Intervalli limitati e illimitati","18:21"],["uIASoJwKUyY","Intervalli","1:30"],["6IZTWN4BSTY","Intervalli - limitati o illimitati","19:11"],["LWcpBLB7780","Risoluzione grafica di equazioni e disequazioni di II grado","17:48"]]},{"k":"irraz","n":"Disequazioni irrazionali","v":[["xoUA6y9D49M","Disequazioni irrazionali indice pari - parte 1","5:44"],["wX1im9oPk9s","Disequazioni irrazionali indice pari - parte 2","8:39"],["QB3G6647h2Q","Disequazioni irrazionali con indice dispari","2:18"]]}]},{"g":"Piano cartesiano","t":[{"k":"retta","n":"Il piano cartesiano e la retta","v":[["CzhEiHxX_jg","Il piano cartesiano","14:12"],["Jyf2w0-61hw","Distanza nel piano cartesiano e punto medio del segmento","11:42"],["GgLo5kCGUME","La scala","8:47"],["F-F_eCry8Kc","La retta e la sua equazione- prima parte","12:20"],["kilWLqSrDsI","La retta nel piano cartesiano","22:34"],["DBNyG9Olygk","La retta nel piano cartesiano - II parte","17:26"],["cCKdaWeZRPs","Rette particolari nel piano cartesiano","15:39"],["HPGLLd9t2ag","Appartenenza punto retta - esercitazione","4:00"],["y8Z4A_osR7w","Retta passante per A con pendenza nota","10:49"],["zaH4PsdxZu8","La retta: analisi delle sue caratteristiche","8:42"],["_0rJdJB4nZA","La traslazione della retta","8:29"],["ODo64p9avsA","Dalla retta alle equazioni e disequazioni lineari","12:23"]]},{"k":"parabola","n":"La parabola","v":[["o99maT0MWPw","Equazione di una parabola noti il vertice e un punto","5:27"],["66v6wBzw67c","Come si rappresenta una parabola","14:41"],["u6f3XtLvfKk","La parabola - seconda parte","4:15"],["Es-d6sOf3ns","Dalla proporzionalità quadratica alla parabola","7:05"],["mRQG_rMEv-Y","Parabole traslate","7:31"],["LWcpBLB7780","Risoluzione grafica di equazioni e disequazioni di II grado","17:48"]]},{"k":"iperbole","n":"L’iperbole","v":[["BXLkkeBBs4M","L’iperbole equilatera riferita ai propri asintoti","18:08"]]},{"k":"trasformazioni","n":"Traslazioni e simmetrie","v":[["0rYcW1daqZc","Simmetrie nel piano cartesiano","12:06"],["L0BRycNzQnQ","Retta e simmetrie nel piano cartesiano","11:41"],["aKsDuxmyNLw","Traslazioni nel piano","9:52"],["X31lyOi9IKA","Equazioni della traslazione","11:42"],["_0rJdJB4nZA","La traslazione della retta","8:29"],["mRQG_rMEv-Y","Parabole traslate","7:31"],["BrHK1iijosY","Simmetrie e traslazioni di una funzione esponenziale - parte 1","20:26"],["cf-OGj8qAPU","Simmetrie e traslazioni di una funzione esponenziale - parte 2","19:21"],["AG7mlS_2kIs","Esercizi - Trasformazione di funzioni esponenziali nel piano cartesiano","17:52"],["qHl77C5TndA","Disegniamo con Desmos!","19:08"]]},{"k":"desmos","n":"Disegnare con Desmos","v":[["qHl77C5TndA","Disegniamo con Desmos!","19:08"]]}]},{"g":"Funzioni e analisi","t":[{"k":"dominio","n":"Dominio e codominio","v":[["f3J8I1H0N1o","Il concetto di funzione","12:24"],["qXxtCmYMTJI","Dominio e codominio delle funzioni","17:08"],["6gaLDADkyoI","Rappresentazione del dominio nel piano cartesiano","9:40"],["6iE0_ccUG1E","Ricerca del dominio delle funzioni algebriche razionali","10:14"],["v0Vxwpczp5Q","Ricerca del dominio delle funzioni irrazionali","15:44"]]},{"k":"studio","n":"Studio delle funzioni algebriche","v":[["VxJvdYebh7o","Classificazione delle funzioni","2:31"],["uW7Ui0uFmGo","Ricerca delle intersezioni con gli assi","14:31"],["wn7z3QmoSoA","Zeri di una funzione","2:15"],["Sh6kKCWKPG0","Studio del segno di una funzione algebrica","16:07"]]},{"k":"limiti","n":"Limiti","v":[["O8N1gFmhPxU","Intorno di un punto e intorno di infinito","1:47"],["7z_Rlneb91Q","Limite infinito di una funzione razionale fratta in x0","16:09"],["cX9FM1yNeKQ","Asintoti verticali e orizzontali in una funzione algebrica razionale","24:59"],["Y5lnmgIm11E","Limite di una funzione razionale con forma indet. 0 su 0","18:32"],["hjKKd5_zkwA","Definizione di limite finito in un punto finito","1:32"],["JcqcBzeiikQ","Definizione di limite finito all'infinito","2:44"],["wihmLRICYfM","Definizione di limite infinito in un punto finito","2:18"],["vgSYToyUBdI","Definizione di limite infinito all'infinito","2:54"],["qn6MxgUhUd8","Analisi di un grafico - parte 2","23:11"]]},{"k":"continuita","n":"Continuità e discontinuità","v":[["cX9FM1yNeKQ","Asintoti verticali e orizzontali in una funzione algebrica razionale","24:59"],["VrOThTE_NLg","Discontinuità di seconda e terza specie","1:52"]]},{"k":"derivata","n":"La derivata prima","v":[["4FBcw4pvSWE","Il rapporto incrementale","12:13"],["Xp-cvwF18ck","Definizione di derivata prima di una funzione y = f(x)","9:38"],["2Bf4vHljkmo","Punti a tangente orizzontale di una funzione","10:12"],["KVAhXKYQsNU","Come si deriva una funzione razionale intera","13:29"],["r4X9FeBq0NY","Come si deriva una funzione razionale fratta","8:35"]]},{"k":"grafico","n":"Analisi di un grafico","v":[["OMBtxLf0zWE","Analisi di un grafico: esercizi","12:13"],["YJVdTBkqyRM","Analisi di un grafico","10:37"],["yKxel7A6h2w","Analisi di un grafico - parte 1","13:33"],["qn6MxgUhUd8","Analisi di un grafico - parte 2","23:11"],["BtZ52eOPpk8","Analisi di un grafico - parte 3","13:00"],["kd5QfWadNa4","Analisi di un grafico - Ricerca dei flessi e studio della concavità","11:57"],["Yg5P8RrhMIw","Analisi di un grafico con l'utilizzo dei colori","22:48"],["wOYdklaBVOE","Dalle caratteristiche di una funzione al suo grafico","20:12"],["KVAhXKYQsNU","Come si deriva una funzione razionale intera","13:29"]]}]},{"g":"Statistica","t":[{"k":"statistica","n":"Statistica descrittiva","v":[["1B2f66f_qSc","Le percentuali","14:18"],["pl6R5jaLtQM","Statistica descrittiva - introduzione","18:18"],["Zn_ZwCHK_II","Statistica - La rappresentazione dei dati","10:52"],["WWgUpgo74lc","Indici di posizione: media, moda, mediana","19:04"],["qQGEGdchjNY","Google Fogli: la tabella delle frequenze","10:04"],["oxMIh2RhC7A","Google Fogli: indici di posizione e grafico","9:17"],["9o2gqXaOtCc","Google Fogli: la deviazione standard","16:52"],["6ITzVwR_WUI","Correzione degli esercizi di statistica in preparazione della verifica","31:55"],["XWZA-PR-niI","Media moda e mediana - seconda parte","22:00"]]}]},{"g":"Fisica","t":[{"k":"fisica","n":"Cinematica","v":[["M6G3SUkk_Pw","Introduzione alla cinematica: il moto, parte 1","22:45"],["N6CiiWKFv5c","Introduzione alla cinematica: il moto, parte 2","13:01"]]}]}];
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const T=G.flatMap(g=>g.t);
+// lezioni viste, salvate solo in questo browser
+let viste=new Set();try{viste=new Set(JSON.parse(localStorage.getItem('viste')||'[]'))}catch{}
+const segna=(id,on)=>{on?viste.add(id):viste.delete(id);try{localStorage.setItem('viste',JSON.stringify([...viste]))}catch{}
+ document.querySelectorAll(`[data-c="${id}"]`).forEach(c=>c.checked=on);conta()};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const tutte=new Set(T.flatMap(t=>t.v.map(v=>v[0])));
+let trovate=tutte.size;
+const conta=()=>{$('conta').textContent=$('q').value.trim()?(trovate?trovate+(trovate===1?' lezione trovata':' lezioni trovate'):'Nessuna lezione trovata. Prova con una parola più breve.'):`${tutte.size} lezioni in ${T.length} argomenti. ${viste.size?viste.size+(viste.size===1?' già vista.':' già viste.'):'Spunta quelle che hai già visto.'}`};
+const lista=()=>{const q=norm($('q').value.trim()),s=new Set;
+ $('lista').innerHTML=G.map(g=>{const a=g.t.map(t=>{const vs=t.v.filter(v=>!q||norm(t.n+' '+v[1]).includes(q));vs.forEach(v=>s.add(v[0]));
+  return vs.length?`<details id="${t.k}"${q?' open':''}><summary>${esc(t.n)}<span class="s">${vs.length===1?'1 video':vs.length+' video'}</span></summary><ol class="lez">${vs.map(v=>`<li><input type="checkbox" data-c="${v[0]}" ${viste.has(v[0])?'checked':''} aria-label="Già vista: ${esc(v[1])}"><button data-v="${v[0]}" data-t="${t.k}">${esc(v[1])}<span class="s">${v[2]}</span></button></li>`).join('')}</ol></details>`:''}).join('');
+  return a?`<div class="gruppo"><h3>${esc(g.g)}</h3><div class="arg">${a}</div></div>`:''}).join('');trovate=s.size;conta()};
+$('q').oninput=lista;lista();
+$('lista').onchange=e=>e.target.dataset.c&&segna(e.target.dataset.c,e.target.checked);
+let dopo;
+const apri=(id,k)=>{const t=T.find(t=>t.k===k),i=t.v.findIndex(v=>v[0]===id),v=t.v[i];dopo=t.v[i+1]&&[t.v[i+1][0],k];
+ $('fr').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=it" title="${esc(v[1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+ $('dt').textContent=v[1];$('yt').href='https://www.youtube.com/watch?v='+id;$('succ').hidden=!dopo;$('succ').style.display=dopo?'':'none';if(!$('d').open)$('d').showModal();segna(id,true)};
+document.onclick=e=>{const b=e.target.closest('[data-v]');if(b)apri(b.dataset.v,b.dataset.t)};
+$('succ').onclick=()=>apri(...dopo);$('ch').onclick=()=>$('d').close();$('d').onclose=()=>$('fr').innerHTML='';
+$('nv').innerHTML=[["M6G3SUkk_Pw", "fisica"], ["N6CiiWKFv5c", "fisica"], ["xoUA6y9D49M", "irraz"]].map(([id,k])=>{const v=T.find(t=>t.k===k).v.find(v=>v[0]===id);return`<button class="v" data-v="${id}" data-t="${k}"><span style="background-image:url(https://i.ytimg.com/vi/${id}/mqdefault.jpg)"></span>${esc(v[1])}<br><small>${v[2]}</small></button>`}).join('');
+
+// grafico: rosso dove f(x)>0, blu dove f(x)<0
+const F=[
+ {n:'Parabola',e:'y = ½x² − 2',f:x=>x*x/2-2,d:x=>x,k:'parabola',x:-3},
+ {n:'Retta',e:'y = ¾x + 1',f:x=>.75*x+1,d:()=>.75,k:'retta',x:2},
+ {n:'Iperbole',e:'y = 4/x',f:x=>4/x,d:x=>-4/(x*x),k:'iperbole',x:2,buco:0},
+ {n:'Esponenziale',e:'y = 2ˣ − 2',f:x=>2**x-2,d:x=>Math.LN2*2**x,k:'trasformazioni',x:1.5},
+ {n:'Cubica',e:'y = ⅙x³ − 2x',f:x=>x**3/6-2*x,d:x=>x*x/2-2,k:'derivata',x:-2}];
+let c=F[0],px=c.x;const g=$('g'),num=n=>(Math.abs(n)<.005?0:n).toLocaleString('it-IT',{maximumFractionDigits:2}).replace('-','−');
+const draw=()=>{const W=g.clientWidth,H=g.clientHeight,u=Math.max(W/13,H/11),X=x=>W/2+x*u,Y=y=>H/2-y*u;let s='';
+ for(let i=-12;i<=12;i++)s+=`<path d="M${X(i)} 0V${H}M0 ${Y(i)}H${W}" stroke="#dfe3f7"/>`;
+ s+=`<path d="M0 ${Y(0)}H${W}M${X(0)} ${H}V0" stroke="#1c2270" stroke-width="2"/><text x="${W-18}" y="${Y(0)-9}" class="f" fill="#1c2270">x</text><text x="${X(0)+9}" y="18" class="f" fill="#1c2270">y</text>`;
+ let p='',seg='';const chiudi=()=>{if(p)s+=`<path d="${p}" fill="none" stroke="${seg==='+'?'#d92b2b':'#2456e0'}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;p=''};
+ const m=W/2/u+.2;for(let x=-m;x<=m;x+=.02){const y=c.f(x),k=y>=0?'+':'-';if(!isFinite(y)||Math.abs(y)>14){chiudi();continue}if(k!==seg){chiudi();seg=k}p+=(p?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}chiudi();
+ const y=c.f(px),d=c.d(px),l=2.2/Math.hypot(1,d);
+ s+=`<path d="M${X(px)} ${Y(0)}V${Y(y)}H${X(0)}" fill="none" stroke="#1c2270" stroke-dasharray="5 5"/><path d="M${X(px-l)} ${Y(y-d*l)}L${X(px+l)} ${Y(y+d*l)}" stroke="#1c2270" stroke-width="2.5"/><circle cx="${X(px)}" cy="${Y(y)}" r="11" fill="#ffcf33" stroke="#1c2270" stroke-width="3"/>`;
+ g.innerHTML=s;const col=y>.005?['#d92b2b','positiva']:y<-.005?['#2456e0','negativa']:['#1c2270','nulla'];
+ $('dice').innerHTML=`<b>${c.e}</b><br>Per x = ${num(px)} la funzione vale ${num(y)}: è <b style="color:${col[0]}">${col[1]}</b> e ${Math.abs(d)<.03?'ha la tangente orizzontale':d>0?'cresce':'decresce'}.`;
+ g.setAttribute('aria-valuenow',px);g.setAttribute('aria-valuetext',$('dice').textContent);
+ $('vai').textContent='Le lezioni: '+T.find(t=>t.k===c.k).n};
+const muovi=x=>{const lim=g.clientWidth/2/Math.max(g.clientWidth/13,g.clientHeight/11)-.4;x=Math.round(Math.max(-lim,Math.min(lim,x))*10)/10;
+ while(Math.abs(c.f(x))>g.clientHeight/2/Math.max(g.clientWidth/13,g.clientHeight/11)-.3||x===c.buco){const pr=x;x=Math.round((x+(px>x?.1:px<x?-.1:0))*10)/10;if(x===pr)break}px=x;draw()};
+const daX=e=>{const r=g.getBoundingClientRect();muovi((e.clientX-r.left-r.width/2)/Math.max(r.width/13,r.height/11))};
+g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);daX(e)};g.onpointermove=e=>{if(e.buttons)daX(e)};
+g.onkeydown=e=>{const s={ArrowLeft:-.1,ArrowDown:-.1,ArrowRight:.1,ArrowUp:.1}[e.key];if(s){e.preventDefault();let x=Math.round((px+s)*10)/10;if(x===c.buco)x=Math.round((x+s)*10)/10;muovi(x)}};
+$('chips').innerHTML=F.map((f,i)=>`<button data-i="${i}" aria-pressed="${!i}">${f.n}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;c=F[b.dataset.i];px=c.x;[...$('chips').children].forEach(o=>o.setAttribute('aria-pressed',o===b));draw()};
+$('vai').onclick=e=>{e.preventDefault();$('q').value='';lista();const t=$(c.k);t.open=true;t.scrollIntoView()};
+const ro=new ResizeObserver(draw);ro.observe(g);
+}</script></body></html>
