@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le lezioni di Francesca</title>
+<meta name="description" content="Tutte le videolezioni di matematica e fisica di Francesca Alloatti, in ordine per argomento.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2056%2056'%3E%3Crect%20width='56'%20height='56'%20rx='14'%20fill='%23c5303c'/%3E%3Cg%20fill='none'%20stroke='white'%20stroke-width='5.5'%20stroke-linecap='round'%3E%3Cpath%20d='M9%2025L15%2034M18%209L21%2024M28%205V22M38%208L35%2023M47%2019L41%2028M20%2033L30%2028M20%2041L38%2031M25%2047L39%2039'/%3E%3C/g%3E%3C/svg%3E"><style>
+:root{color-scheme:light;--rosso:#c5303c;--prugna:#43182f;--pesca:#ffd8c6;--velo:#fff3ed;--bianco:#fff;--tenue:#80566a;--c:var(--rosso)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--prugna);font:17px/1.5 Nunito,"Trebuchet MS",sans-serif;background:var(--velo);overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}p{margin:0}
+h1,h2,h3{margin:0;text-wrap:balance}h1,.m,.mondo>h2,.logo{font-family:"Gochi Hand","Comic Sans MS",cursive;font-weight:400;line-height:1}
+:focus-visible{outline:3px solid var(--prugna);outline-offset:3px}[hidden]{display:none!important}
+header{background:var(--rosso);color:#fff;padding:20px max(4vw,16px) clamp(20px,3vw,40px)}header :focus-visible{outline-color:#fff}
+.testa,#foglio{max-width:1200px;margin:auto}
+.testa{display:flex;justify-content:space-between;align-items:center;gap:16px}.testa a{text-underline-offset:4px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;font-size:25px}.logo svg{width:40px;height:40px;flex:none}
+#foglio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px}
+h1{font-size:clamp(50px,7vw,88px)}#foglio p{font-size:20px;margin:20px 0 28px;max-width:34ch}
+.az{display:flex;flex-wrap:wrap;gap:10px}
+.bt{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border:2px solid currentColor;border-radius:24px;background:none;color:inherit;text-decoration:none;font-weight:700}
+.bt.p{background:var(--rosso);border-color:var(--rosso);color:#fff}header .bt.p{background:#fff;border-color:#fff;color:var(--rosso)}
+.bt:hover{background:var(--pesca);border-color:var(--pesca);color:var(--prugna)}
+#mano{display:block;width:100%;height:auto;max-height:640px;overflow:visible}
+#mano text{cursor:pointer}#mano text:hover{text-decoration:underline}#mano g.d{transition:opacity .2s}
+@media(hover:hover){#mano:has(g.d:hover) g.d:not(:hover){opacity:.4}}
+main{display:grid;grid-template-columns:280px minmax(0,1fr);gap:48px;max-width:1240px;margin:auto;padding:clamp(28px,4vw,56px) max(2vw,16px) 40px;align-items:start}
+#ind{position:sticky;top:0;max-height:100vh;overflow:auto;padding:16px 4px 16px 12px;margin-left:-12px;scrollbar-width:thin;scrollbar-color:var(--pesca) transparent}
+#ind label{font-weight:700;font-size:15px}#q{display:block;width:100%;height:48px;margin:6px 0 14px;padding:0 18px;border:2px solid var(--pesca);background:#fff;font-size:16px;border-radius:24px}#q::placeholder{color:var(--tenue)}
+#ind b{display:block;margin:14px 0 2px;font-weight:800}#ind b a{color:var(--rosso);text-decoration:none}
+#ind ul{list-style:none;margin:0;padding:0}#ind li a{display:flex;justify-content:space-between;gap:8px;padding:3px 12px;margin:0 -2px 0 -12px;border-radius:14px;font-size:15.5px;line-height:1.35;text-decoration:none}#ind li a:hover{background:#fff}#ind li a.qui{background:var(--pesca);font-weight:700}#ind li span{color:var(--tenue)}
+.mondo{margin-bottom:56px}.mondo>h2{font-size:clamp(46px,6vw,64px);color:var(--rosso);margin-bottom:18px}
+.arg{background:#fff;border-radius:18px;padding:24px 26px 14px;margin-bottom:20px}.arg h3{font-size:23px;font-weight:800;line-height:1.2;padding-bottom:8px}
+.arg h3 small{font-size:15px;font-weight:400;color:var(--tenue);margin-left:10px;white-space:nowrap}
+.arg ol{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}.arg li{break-inside:avoid}
+.l{display:grid;grid-template-columns:24px 108px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:10px 0;border:0;background:none;text-align:left}
+.l .n{font-weight:800;color:var(--rosso);text-align:right}
+.l .i{display:block;border:1px solid var(--pesca);border-radius:8px;background:#fff;overflow:hidden}.l img{width:100%;height:auto;display:block;transition:transform .2s}
+.l:hover img{transform:scale(1.08)}.l:hover .x{color:var(--rosso)}
+.l .x{line-height:1.3;font-weight:600}.l small{display:block;font-size:14px;font-weight:400;color:var(--tenue)}
+.l.ok .n{font-size:0}.l.ok .n::after{content:"✓";font-size:21px}
+#ord{display:inline-flex;max-width:100%;background:#fff;border-radius:24px;padding:4px;margin-bottom:28px}#ord button{min-height:44px;padding:6px 20px;border:0;border-radius:22px;background:none;font-weight:700;line-height:1.2}#ord [aria-pressed=true]{background:var(--rosso);color:#fff}
+.ris{border-top:2px solid var(--velo);margin-top:10px;padding:16px 0 12px}.ris h4{margin:0 0 12px;font-size:17px;font-weight:800;color:var(--rosso)}.ris>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}.ris a{text-decoration:none;font-weight:600;line-height:1.3;font-size:16px}.ris img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff;border:1px solid var(--pesca);border-radius:8px;margin-bottom:8px}.ris a:hover{color:var(--rosso)}.ris a:hover img{border-color:var(--rosso)}footer p{max-width:62ch}
+#no{padding:24px;background:#fff;border-radius:18px}
+footer{background:var(--prugna);color:#fff;padding:28px max(4vw,16px)}footer>div{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px}
+dialog{width:min(900px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;border:0;border-radius:18px;padding:16px;background:#fff;color:var(--prugna)}dialog::backdrop{background:#2a0d1dcc}
+#v{aspect-ratio:16/9;max-width:calc(62dvh*16/9);margin:auto;background:var(--prugna);border-radius:8px;overflow:hidden}#v iframe{width:100%;height:100%;border:0;display:block}#v a{display:grid;height:100%;place-items:center}#v img{height:100%;max-width:100%;object-fit:contain;grid-area:1/1}#v b{grid-area:1/1;background:var(--rosso);color:#fff;padding:12px 24px;border-radius:26px;z-index:1}
+dialog h2{font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2;margin:16px 0 2px}dialog p{margin:0 0 16px;color:var(--tenue)}
+@media(max-width:1000px){.arg ol{columns:1}main{grid-template-columns:230px minmax(0,1fr);gap:28px}}
+@media(max-width:760px){html{scroll-padding-top:126px}#foglio{grid-template-columns:minmax(0,1fr);padding-top:20px}main{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:0}
+#ind{z-index:5;margin:0 -16px;padding:12px 16px 4px;max-height:none;overflow:visible;background:var(--velo);border-bottom:2px solid var(--pesca)}#ind label{position:absolute;opacity:0}#q{margin:0}#idx{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}#idx ul{display:none}#idx>div{flex:none}#ind b{white-space:nowrap;margin:0}#ind b a{display:block;padding:11px 0}
+.arg{padding:18px 16px 8px}.l{grid-template-columns:20px 92px minmax(0,1fr);gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="testa"><span class="logo"><svg viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"><path d="M9 25L15 34M18 9L21 24M28 5V22M38 8L35 23M47 19L41 28M20 33L30 28M20 41L38 31M25 47L39 39"/></g></svg></span><a href="https://www.youtube.com/@FrancescaAlloatti">Canale YouTube</a></div><div id="foglio"><div><h1>Le lezioni di Francesca</h1><p>116 video, 24 mappe e 5 animazioni di matematica e fisica. Ogni dito è un mondo: toccane uno per cominciare.</p><div class="az"><a class="bt p" href="#lez">Vedi tutte le lezioni</a><button class="bt" id="caso">Pescane una a caso</button></div></div>
+<svg id="mano" viewBox="-640 -530 1280 1240" role="group" aria-label="La mano delle lezioni"></svg></div>
+</header>
+<main><nav id="ind" aria-label="Indice delle lezioni"><label for="q">Cerca un argomento</label><input id="q" type="search" placeholder="parabola, limiti…" autocomplete="off"><div id="idx"></div></nav><div><div id="ord" role="group" aria-label="Ordine delle lezioni"><button data-o="d">Ordine didattico</button><button data-o="p">Ordine delle playlist</button></div><div id="lez"></div></div></main>
+<footer><div><span class="logo"><svg viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"><path d="M9 25L15 34M18 9L21 24M28 5V22M38 8L35 23M47 19L41 28M20 33L30 28M20 41L38 31M25 47L39 39"/></g></svg>Le lezioni di Francesca</span><p>Video, mappe e animazioni sono di Francesca Alloatti. Mappe e animazioni vengono da <a href="https://www.giomaticando.com/">giomaticando.com</a>, con licenza CC BY-NC-SA. <a href="https://www.youtube.com/@FrancescaAlloatti">Vai al canale YouTube</a></p></div></footer>
+<dialog id="d" aria-labelledby="dt"><div id="v"></div><h2 id="dt"></h2><p id="dp"></p><div class="az"><button class="bt" id="pr">Lezione precedente</button><button id="su" class="bt p">Lezione successiva</button><a class="bt" id="yt" target="_blank" rel="noopener">Apri su YouTube</a><button class="bt" id="ch">Chiudi</button></div></dialog>
+<script>{
+const G=/*DATA*/,IMG=/*IMG*/;
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const T=G.flatMap(g=>g.t.map(a=>(a.g=g,a))),tutti=new Set(T.flatMap(a=>a.v.map(v=>v[0])));
+const M=/*MANO*/,mis=document.createElement('canvas').getContext('2d');
+const mano=()=>{let s=``;
+ for(const f of M){const c=f.palmo,L=f.L,W=f.W,cx=c?f.x:f.x+Math.cos(f.a*Math.PI/180)*L/2,cy=c?f.y:f.y+Math.sin(f.a*Math.PI/180)*L/2,rot=f.a+(f.gira?180:0);
+  s+=`<g class="d" data-m="${f.k}"><g transform="translate(${cx} ${cy}) rotate(${rot})">`;let y=-W/2,i=0,j=0;
+  while(1){const fs=f.s[j++%f.s.length];if(y+fs*.8>W/2)break;const m=Math.abs(y+fs*.4)/(W/2);
+   const mez=c?L/2*(1-m**2.6)**(1/2.6):L/2-W/2+Math.sqrt(1-Math.min(1,m*m))*W/2,ch=mez*2;mis.font=fs+'px "Gochi Hand",cursive';
+   let r=[],tot=0;while(r.length<9){const p=f.w[i%f.w.length],l=mis.measureText(p[0]).width+fs*.4;if(r.length&&Math.abs(ch-tot)<=Math.abs(ch-tot-l))break;r.push([p,l]);tot+=l;i++}
+   const k=ch/tot;let x=-ch/2;for(const[p,l]of r){s+=`<text class="m" data-p="${p[1]}" x="${x.toFixed(1)}" y="${(y+fs*.78).toFixed(1)}" font-size="${fs}" textLength="${((l-fs*.4)*k).toFixed(1)}" lengthAdjust="spacingAndGlyphs" fill="${fs>30?'#fff':['#ffd8c6','#ffb99c'][j%2]}">${esc(p[0])}</text>`;x+=l*k}
+   y+=fs*.86}
+  s+=`</g><text class="m" data-g="${f.k}" x="${f.lx}" y="${f.ly}" text-anchor="${f.an||'middle'}" font-size="58" fill="#fff">${esc(f.n)}</text></g>`}
+ $('mano').innerHTML=s};mano();if(document.fonts)document.fonts.load('30px "Gochi Hand"').then(mano,()=>{});
+
+
+// lezioni viste, salvate solo in questo browser
+let viste=[];try{viste=JSON.parse(localStorage.getItem('viste')||'[]')}catch{}
+const nor=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+// due ordini: didattico (o) e quello delle playlist su YouTube
+T.forEach(a=>{const tt=a.v;a.p=a.e?tt.slice(0,-a.e):tt;a.d=a.o?a.o.map(i=>tt[i]):a.p});let ordine='d';try{if(localStorage.getItem('ordine')==='p')ordine='p'}catch{}
+const ordina=()=>{T.forEach(a=>a.v=a[ordine]);document.querySelectorAll('#ord button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===ordine))};ordina();
+const indice=()=>$('idx').innerHTML=G.map(g=>`<div><b><a href="#${g.k}">${esc(M.find(f=>f.k===g.k).n)}</a></b><ul>${g.t.map(a=>`<li><a href="#a-${a.k}">${esc(a.n)}<span>${a.v.length}</span></a></li>`).join('')}</ul></div>`).join('');indice();
+const disegna=()=>{const q=nor($('q').value.trim());const h=G.map(g=>{const r=g.t.map(a=>{const v=a.v.map((x,i)=>[...x,i+1]).filter(x=>!q||nor(a.n+' '+x[1]).includes(q)),z=(l,t)=>{const s=(l||[]).filter(x=>!q||nor(a.n+' '+x[0]).includes(q));return s.length?`<div class="ris"><h4>${t}</h4><div>${s.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener"><img src="${x[2]}" alt=""><span>${esc(x[0])}</span></a>`).join('')}</div></div>`:''},extra=z(a.m,'Ripassa con le mappe')+z(a.i,'Prova con le animazioni');
+ return v.length||extra?`<article class="arg" id="a-${a.k}"><h3>${esc(a.n)}${v.length?`<small>${v.length===1?'1 lezione':v.length+' lezioni'}</small>`:''}</h3><ol>${v.map(x=>`<li value="${x[3]}"><button class="l${viste.includes(x[0])?' ok':''}" data-v="${x[0]}" data-a="${a.k}"><span class="n">${x[3]}</span><span class="i"><img src="${IMG[x[0]][0]}" alt=""></span><span class="x">${esc(x[1])}${x[2]?`<small>${x[2]}</small>`:''}</span></button></li>`).join('')}</ol>${extra}</article>`:''}).join('');
+ return r?`<section class="mondo" id="${g.k}"><h2>${esc(g.g)}</h2>${r}</section>`:''}).join('');
+ $('lez').innerHTML=h||'<p id="no" role="status">Nessuna lezione con questa parola. Prova con una più corta, per esempio “retta”.</p>'};disegna();
+$('q').oninput=()=>{disegna();if($('lez').getBoundingClientRect().top<0)$('lez').scrollIntoView({behavior:'instant'})};
+$('ord').onclick=e=>{const b=e.target.closest('button');if(!b)return;ordine=b.dataset.o;try{localStorage.setItem('ordine',ordine)}catch{}ordina();indice();disegna()};
+const vai=h=>{if($('q').value){$('q').value='';disegna()}document.querySelector(h).scrollIntoView()};
+$('idx').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();vai(a.hash)}};
+let ora;const apri=(id,k)=>{const a=T.find(a=>a.k===k),i=a.v.findIndex(v=>v[0]===id),s=a.v[i],u='https://www.youtube.com/watch?v='+id;ora=[a.v[i-1],a.v[i+1],k];
+ $('v').innerHTML=location.protocol.startsWith('http')?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=it" title="${esc(s[1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<a href="${u}" target="_blank" rel="noopener"><img src="${IMG[id][0]}" alt=""><b>Guarda il video</b></a>`;
+ $('dt').textContent=s[1];$('dp').textContent=`${a.n}, lezione ${i+1} di ${a.v.length}`+(s[2]?', '+s[2]:'');$('yt').href=u;$('pr').hidden=!ora[0];$('su').hidden=!ora[1];
+ if(!$('d').open)$('d').showModal();if(!viste.includes(id))viste.push(id);document.querySelectorAll(`.l[data-v="${id}"]`).forEach(e=>e.classList.add('ok'));try{localStorage.setItem('viste',JSON.stringify(viste))}catch{}};
+$('lez').onclick=e=>{const b=e.target.closest('.l');if(b)apri(b.dataset.v,b.dataset.a)};
+// sulla mano: con il mouse la parola apre la lezione, col dito si va al suo mondo
+$('mano').onclick=e=>{const p=e.target.closest('[data-p]'),g=e.target.closest('[data-m]');if(p&&matchMedia('(hover:hover) and (min-width:761px)').matches){const k=G.find(x=>x.k===g.dataset.m).t.find(a=>a.v.some(v=>v[0]===p.dataset.p));apri(p.dataset.p,k.k)}else if(g)vai('#'+g.dataset.m)};
+$('caso').onclick=()=>{const l=T.flatMap(a=>a.v.map(v=>[v[0],a.k]));apri(...l[Math.random()*l.length|0])};
+$('pr').onclick=()=>apri(ora[0][0],ora[2]);$('su').onclick=()=>apri(ora[1][0],ora[2]);$('ch').onclick=()=>$('d').close();$('d').onclose=()=>$('v').innerHTML='';$('d').onclick=e=>{if(e.target===$('d'))$('d').close()};
+// evidenzia nell'indice l'argomento che si sta guardando
+let at=0;addEventListener('scroll',()=>{if(at)return;at=requestAnimationFrame(()=>{at=0;let c='';document.querySelectorAll('.arg').forEach(a=>{if(a.getBoundingClientRect().top<innerHeight*.4)c=a.id});document.querySelectorAll('#idx li a').forEach(a=>a.classList.toggle('qui',a.hash==='#'+c))})},{passive:true});
+}</script></body></html>
